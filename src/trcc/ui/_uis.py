@@ -257,6 +257,19 @@ class _QtUI(UserInterface):
     #: The window :meth:`run` built.  :meth:`teardown` destroys it.
     _window: QWidget | None = None
 
+    @classmethod
+    def launch(cls, *, force_exit: bool = True) -> int:
+        """``trcc hud`` and ``trcc studio``'s entry: this host's platform,
+        then the UI bus's launch sequence.  Here, on the composition root that
+        names every face, so the CLI reaches no skin to start one."""
+        log.info("%s.launch", cls.__name__)
+        from functools import partial
+
+        from ..adapters.system import current_platform
+        from ._base import reap_after
+        platform = current_platform()
+        return reap_after(platform, partial(cls().start, platform), force_exit=force_exit)
+
     def compose(self, platform: Platform | None) -> App:
         log.info("%s.compose: Qt-first via build_qt_app", type(self).__name__)
         from PySide6.QtCore import Q_ARG, QMetaObject, Qt
@@ -498,24 +511,26 @@ class HudUI(_QtUI, key="hud"):
     def __init__(self) -> None:
         log.info("HudUI.__init__")
 
-    @classmethod
-    def launch(cls, *, force_exit: bool = True) -> int:
-        """``trcc hud``'s entry: this host's platform, then the UI bus's
-        launch sequence.  Here, on the composition root that names every
-        face, so the CLI reaches no skin to start one."""
-        log.info("HudUI.launch")
-        from functools import partial
-
-        from ..adapters.system import current_platform
-        from ._base import reap_after
-        platform = current_platform()
-        return reap_after(platform, partial(cls().start, platform), force_exit=force_exit)
-
     def run(self) -> int:
         log.info("HudUI.run: building the window")
         from .hudgui.window import HudWindow
 
         window = self._window = HudWindow(self)
+        window.show()
+        return self._exec()
+
+
+class StudioUI(_QtUI, key="studio"):
+    """studio -- the white window: a short menu, the live panel, one page."""
+
+    def __init__(self) -> None:
+        log.info("StudioUI.__init__")
+
+    def run(self) -> int:
+        log.info("StudioUI.run: building the window")
+        from .studio.window import StudioWindow
+
+        window = self._window = StudioWindow(self)
         window.show()
         return self._exec()
 

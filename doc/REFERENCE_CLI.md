@@ -39,6 +39,7 @@ trcc [OPTIONS] COMMAND [ARGS]...
 - [`trcc setup`](#trcc-setup)
 - [`trcc shell`](#trcc-shell)
 - [`trcc status`](#trcc-status)
+- [`trcc studio`](#trcc-studio)
 - [`trcc thanks`](#trcc-thanks)
 - [`trcc version`](#trcc-version)
 - [`trcc config`](#trcc-config) — command group
@@ -242,6 +243,14 @@ trcc status [OPTIONS]
 | Option | Description |
 |---|---|
 | `--json` | Emit JSON instead of human text. |
+
+### `trcc studio`
+
+Launch studio -- the simple white window: temperatures at a glance and one-click themes, with your cooler's screen always in view.
+
+```bash
+trcc studio
+```
 
 ### `trcc thanks`
 

@@ -69,6 +69,7 @@ _UIS = {
     "gui": _UI_ROOT / "gui",
     "qtgui": _UI_ROOT / "qtgui",
     "hudgui": _UI_ROOT / "hudgui",
+    "studio": _UI_ROOT / "studio",
 }
 
 

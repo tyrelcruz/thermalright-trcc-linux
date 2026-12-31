@@ -218,6 +218,16 @@ def hud() -> None:
     raise SystemExit(HudUI.launch())
 
 
+@app.command("studio")
+def studio() -> None:
+    """Launch studio -- the simple white window: temperatures at a glance and
+    one-click themes, with your cooler's screen always in view."""
+    _ensure_logging()   # same reason as gui() -- a direct entry point too
+    log.info("cli studio")
+    from .._uis import StudioUI
+    raise SystemExit(StudioUI.launch())
+
+
 @app.command("gui")
 def gui(
     resume: bool = typer.Option(
